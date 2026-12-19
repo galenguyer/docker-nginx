@@ -5,6 +5,8 @@
 set -o errexit
 # exit if required variables aren't set
 set -o nounset
+# exit if any command in a pipeline fails
+set -o pipefail
 
 # check for docker
 if command -v docker 2>&1 >/dev/null; then
@@ -28,9 +30,9 @@ echo "using registry $registry..." >&2
 alpine="${ALPINE:-$(curl -sSL https://www.alpinelinux.org/downloads/ | grep -P 'Current Alpine Version' | grep -o -P '\d+\.\d+\.\d+')}"
 echo "using alpine version $alpine..." >&2
 
-# retrieve latest debian version
-debian="${DEBIAN:-11.5}"
-echo "using alpine version $debian..." >&2
+# retrieve latest debian stable version
+debian="${DEBIAN:-$(curl -fsSL https://deb.debian.org/debian/dists/stable/Release | sed -n 's/^Version: //p' | head -n1)}"
+echo "using debian version $debian..." >&2
 
 # retreive latest nginx stable version
 nginx_stable="${NGINX_STABLE:-$(curl -sSL https://nginx.org/en/download.html | grep -P '(\/download\/nginx-\d+\.\d+\.\d+\.tar\.gz)' -o | uniq | head -n2 | tail -n1 | grep -o -P '\d+\.\d+\.\d+')}"
