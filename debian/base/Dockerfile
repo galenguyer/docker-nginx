@@ -53,8 +53,8 @@ RUN make install
 FROM docker.io/debian:"$DEBIAN_VER"-slim
 
 # setup nginx folders and files
-RUN adduser www-data -D -H -G www-data \
-	&& mkdir -p /tmp/nginx/ \
+# www-data (uid/gid 33) already exists in Debian base via base-passwd
+RUN mkdir -p /tmp/nginx/ \
 	&& mkdir -p /var/log/nginx \
 	&& mkdir -p /var/www/html \
 	&& ln -sf /dev/stdout /var/log/nginx/access.log \
